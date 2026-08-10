@@ -1125,6 +1125,7 @@ class NODE_MT_gn_lib_cgal_mesh_processing_base(node_add_menu.NodeMenu):
     def draw(self, _context):
         layout = self.layout
         self.node_operator(layout, "GeometryNodeCgalSimplify")
+        self.node_operator(layout, "GeometryNodeCgalVsaApproximate")
         self.node_operator(layout, "GeometryNodeCgalSmoothShape")
         self.node_operator(layout, "GeometryNodeCgalFair")
         self.node_operator(layout, "GeometryNodeCgalHoleFill")
@@ -1135,6 +1136,7 @@ class NODE_MT_gn_lib_cgal_mesh_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalAutorefine")
         self.node_operator(layout, "GeometryNodeCgalRemoveDegenerate")
         self.node_operator(layout, "GeometryNodeCgalRepairDegeneracies")
+        self.node_operator(layout, "GeometryNodeCgalRefineIsolevel")
         self.node_operator(layout, "GeometryNodeCgalDoesSelfIntersect")
         self.node_operator(layout, "GeometryNodeCgalMarkSelfIntersect")
         self.node_operator(layout, "GeometryNodeCgalIsClosed")
@@ -1155,6 +1157,7 @@ class NODE_MT_gn_lib_cgal_mesh_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalFaceQuality")
         self.node_operator(layout, "GeometryNodeCgalRegionGrowing")
         self.node_operator(layout, "GeometryNodeCgalSurfaceShortestPath")
+        self.node_operator(layout, "GeometryNodeCgalExactGeodesic")
         self.node_operator(layout, "GeometryNodeCgalArapDeform")
         self.node_operator(layout, "GeometryNodeCgalLscmUV")
         self.node_operator(layout, "GeometryNodeCgalArapUV")
@@ -1196,6 +1199,8 @@ class NODE_MT_gn_lib_cgal_points_reconstruction_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalAdvancingFront")
         self.node_operator(layout, "GeometryNodeCgalPoisson")
         self.node_operator(layout, "GeometryNodeCgalScaleSpace")
+        self.node_operator(layout, "GeometryNodeCgalSkinSurface")
+        self.node_operator(layout, "GeometryNodeCgalUnionOfBalls")
         self.draw_assets_for_catalog(layout, self.menu_path)
 
 
@@ -1219,7 +1224,6 @@ class NODE_MT_gn_lib_cgal_points_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalScanlineOrientNormals")
         self.node_operator(layout, "GeometryNodeCgalEfficientRansac")
         self.node_operator(layout, "GeometryNodeCgalPointRegionGrowing")
-        self.node_operator(layout, "GeometryNodeCgalStructurePointSet")
         self.draw_assets_for_catalog(layout, self.menu_path)
 
 
@@ -1231,6 +1235,9 @@ class NODE_MT_gn_lib_cgal_points_shape_base(node_add_menu.NodeMenu):
         layout = self.layout
         self.node_operator(layout, "GeometryNodeCgalDelaunay3D")
         self.node_operator(layout, "GeometryNodeCgalMinSphere")
+        self.node_operator(layout, "GeometryNodeCgalMinCircle2")
+        self.node_operator(layout, "GeometryNodeCgalMinRectangle2")
+        self.node_operator(layout, "GeometryNodeCgalMinSphereOfSpheres")
         self.node_operator(layout, "GeometryNodeCgalOptimalBBox")
         self.node_operator(layout, "GeometryNodeCgalMinEllipsoid")
         self.draw_assets_for_catalog(layout, self.menu_path)
