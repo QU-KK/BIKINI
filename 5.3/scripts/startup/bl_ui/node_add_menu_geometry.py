@@ -1158,6 +1158,11 @@ class NODE_MT_gn_lib_cgal_mesh_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalLscmUV")
         self.node_operator(layout, "GeometryNodeCgalArapUV")
         self.node_operator(layout, "GeometryNodeCgalDiscreteConformalUV")
+        self.node_operator(layout, "GeometryNodeCgalMeanValueUV")
+        self.node_operator(layout, "GeometryNodeCgalDiscreteAuthalicUV")
+        self.node_operator(layout, "GeometryNodeCgalBarycentricUV")
+        self.node_operator(layout, "GeometryNodeCgalIterativeAuthalicUV")
+        self.node_operator(layout, "GeometryNodeCgalUVDistortion")
         self.draw_assets_for_catalog(layout, self.menu_path)
 
 
