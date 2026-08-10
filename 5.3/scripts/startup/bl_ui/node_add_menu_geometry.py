@@ -1,4 +1,4 @@
-ï»¿# SPDX-FileCopyrightText: 2022-2023 Blender Authors
+# SPDX-FileCopyrightText: 2022-2023 Blender Authors
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -579,7 +579,6 @@ class NODE_MT_gn_mesh_operations_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeMeshBevel")
         self.node_operator(layout, "GeometryNodeMeshBoolean")
         self.node_operator(layout, "GeometryNodeVoronoiFracture")
-        self.node_operator(layout, "GeometryNodeDelaunay3D")
         self.node_operator(layout, "GeometryNodeMeshToCurve")
         self.node_operator(layout, "GeometryNodeMeshToDensityGrid")
         self.node_operator(layout, "GeometryNodeMeshToPoints")
@@ -681,6 +680,20 @@ class NODE_MT_gn_point_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeSetPointRadius")
 
         self.draw_assets_for_catalog(layout, self.bl_label)
+
+
+class NODE_MT_gn_simulation_box_engine_base(node_add_menu.NodeMenu):
+    bl_label = "Box Engine"
+    menu_path = "Simulation/Box Engine"
+
+    def draw(self, context):
+        layout = self.layout
+        self.node_operator(layout, "GeometryNodeBoxEngineSetRigidBody")
+        self.node_operator(layout, "GeometryNodeBoxEngineSetConstraint")
+        layout.separator()
+        self.node_operator(layout, "GeometryNodeBoxEngineSolver")
+
+        self.draw_assets_for_catalog(layout, self.menu_path)
 
 
 class NODE_MT_gn_simulation_base(node_add_menu.NodeMenu):
@@ -1101,6 +1114,169 @@ class NODE_MT_gn_volume_primitives_base(node_add_menu.NodeMenu):
         self.draw_assets_for_catalog(layout, self.menu_path)
 
 
+# ---------------------------------------------------------------------------
+# Lib: third-party / vendored geometry libraries (CGAL, Box2D solver, ¡­)
+# ---------------------------------------------------------------------------
+
+class NODE_MT_gn_lib_cgal_mesh_processing_base(node_add_menu.NodeMenu):
+    bl_label = "Processing"
+    menu_path = "Lib/CGAL/Mesh/Processing"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.node_operator(layout, "GeometryNodeCgalSimplify")
+        self.node_operator(layout, "GeometryNodeCgalSmoothShape")
+        self.node_operator(layout, "GeometryNodeCgalFair")
+        self.node_operator(layout, "GeometryNodeCgalHoleFill")
+        self.node_operator(layout, "GeometryNodeCgalRepair")
+        self.node_operator(layout, "GeometryNodeCgalOrientOutward")
+        self.node_operator(layout, "GeometryNodeCgalRepairSelfIntersect")
+        self.node_operator(layout, "GeometryNodeCgalSplitLongEdges")
+        self.node_operator(layout, "GeometryNodeCgalAutorefine")
+        self.node_operator(layout, "GeometryNodeCgalRemoveDegenerate")
+        self.node_operator(layout, "GeometryNodeCgalDoesSelfIntersect")
+        self.node_operator(layout, "GeometryNodeCgalMarkSelfIntersect")
+        self.node_operator(layout, "GeometryNodeCgalIsClosed")
+        self.node_operator(layout, "GeometryNodeCgalMeshVolume")
+        self.node_operator(layout, "GeometryNodeCgalCentroid")
+        self.node_operator(layout, "GeometryNodeCgalSideOfMesh")
+        self.node_operator(layout, "GeometryNodeCgalSkeleton")
+        self.node_operator(layout, "GeometryNodeCgalSegmentation")
+        self.node_operator(layout, "GeometryNodeCgalCurvature")
+        self.node_operator(layout, "GeometryNodeCgalPrincipalCurvature")
+        self.node_operator(layout, "GeometryNodeCgalShapeDiameter")
+        self.node_operator(layout, "GeometryNodeCgalVertexNormals")
+        self.node_operator(layout, "GeometryNodeCgalFaceNormals")
+        self.node_operator(layout, "GeometryNodeCgalFaceAspectRatio")
+        self.node_operator(layout, "GeometryNodeCgalVertexValence")
+        self.node_operator(layout, "GeometryNodeCgalMeanEdgeLength")
+        self.node_operator(layout, "GeometryNodeCgalBorderVertex")
+        self.node_operator(layout, "GeometryNodeCgalFaceQuality")
+        self.node_operator(layout, "GeometryNodeCgalRegionGrowing")
+        self.node_operator(layout, "GeometryNodeCgalSurfaceShortestPath")
+        self.node_operator(layout, "GeometryNodeCgalArapDeform")
+        self.node_operator(layout, "GeometryNodeCgalLscmUV")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_cgal_mesh_boolean_base(node_add_menu.NodeMenu):
+    bl_label = "Boolean"
+    menu_path = "Lib/CGAL/Mesh/Boolean"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.node_operator(layout, "GeometryNodeCgalMeshBoolean")
+        self.node_operator(layout, "GeometryNodeCgalCorefine")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_cgal_mesh_base(node_add_menu.NodeMenu):
+    bl_label = "Mesh"
+    menu_path = "Lib/CGAL/Mesh"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.draw_menu(layout, path="Lib/CGAL/Mesh/Processing")
+        self.draw_menu(layout, path="Lib/CGAL/Mesh/Boolean")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_cgal_points_reconstruction_base(node_add_menu.NodeMenu):
+    bl_label = "Reconstruction"
+    menu_path = "Lib/CGAL/Points/Reconstruction"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.node_operator(layout, "GeometryNodeCgalAlphaShape")
+        self.node_operator(layout, "GeometryNodeCgalAlphaWrap")
+        self.node_operator(layout, "GeometryNodeCgalAdvancingFront")
+        self.node_operator(layout, "GeometryNodeCgalPoisson")
+        self.node_operator(layout, "GeometryNodeCgalScaleSpace")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_cgal_points_processing_base(node_add_menu.NodeMenu):
+    bl_label = "Processing"
+    menu_path = "Lib/CGAL/Points/Processing"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.node_operator(layout, "GeometryNodeCgalEstimateNormals")  # UI: Jet Estimate Normals
+        self.node_operator(layout, "GeometryNodeCgalVcmEstimateNormals")
+        self.node_operator(layout, "GeometryNodeCgalJetSmooth")
+        self.node_operator(layout, "GeometryNodeCgalBilateralSmooth")
+        self.node_operator(layout, "GeometryNodeCgalRemoveOutliers")
+        self.node_operator(layout, "GeometryNodeCgalWLOP")
+        self.node_operator(layout, "GeometryNodeCgalHierarchySimplify")
+        self.node_operator(layout, "GeometryNodeCgalEdgeAwareUpsample")
+        self.node_operator(layout, "GeometryNodeCgalPcaEstimateNormals")
+        self.node_operator(layout, "GeometryNodeCgalMstOrientNormals")
+        self.node_operator(layout, "GeometryNodeCgalClusterPointSet")
+        self.node_operator(layout, "GeometryNodeCgalScanlineOrientNormals")
+        self.node_operator(layout, "GeometryNodeCgalEfficientRansac")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_cgal_points_shape_base(node_add_menu.NodeMenu):
+    bl_label = "Shape"
+    menu_path = "Lib/CGAL/Points/Shape"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.node_operator(layout, "GeometryNodeCgalDelaunay3D")
+        self.node_operator(layout, "GeometryNodeCgalMinSphere")
+        self.node_operator(layout, "GeometryNodeCgalOptimalBBox")
+        self.node_operator(layout, "GeometryNodeCgalMinEllipsoid")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_cgal_points_base(node_add_menu.NodeMenu):
+    bl_label = "Points"
+    menu_path = "Lib/CGAL/Points"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.draw_menu(layout, path="Lib/CGAL/Points/Processing")
+        self.draw_menu(layout, path="Lib/CGAL/Points/Reconstruction")
+        self.draw_menu(layout, path="Lib/CGAL/Points/Shape")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_cgal_base(node_add_menu.NodeMenu):
+    bl_label = "CGAL"
+    menu_path = "Lib/CGAL"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.draw_menu(layout, path="Lib/CGAL/Mesh")
+        self.draw_menu(layout, path="Lib/CGAL/Points")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_box_solver_base(node_add_menu.NodeMenu):
+    bl_label = "Box Solver"
+    menu_path = "Lib/Box Solver"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.node_operator(layout, "GeometryNodeBoxEngineSetRigidBody")
+        self.node_operator(layout, "GeometryNodeBoxEngineSetConstraint")
+        layout.separator()
+        self.node_operator(layout, "GeometryNodeBoxEngineSolver")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
+class NODE_MT_gn_lib_base(node_add_menu.NodeMenu):
+    bl_label = "Lib"
+    menu_path = "Lib"
+
+    def draw(self, _context):
+        layout = self.layout
+        self.draw_menu(layout, path="Lib/CGAL")
+        self.draw_menu(layout, path="Lib/Box Solver")
+        self.draw_assets_for_catalog(layout, self.menu_path)
+
+
 class NODE_MT_gn_all_base(node_add_menu.NodeMenu):
     bl_label = ""
     menu_path = "Root"
@@ -1123,6 +1299,8 @@ class NODE_MT_gn_all_base(node_add_menu.NodeMenu):
         self.draw_menu(layout, "Mesh")
         self.draw_menu(layout, "Point")
         self.draw_menu(layout, "Volume")
+        layout.separator()
+        self.draw_menu(layout, "Lib")
         layout.separator()
         self.draw_menu(layout, "Simulation")
         layout.separator()
@@ -1173,6 +1351,17 @@ add_menus = {
     "NODE_MT_category_GEO_UV": NODE_MT_gn_mesh_primitives_base,
     "NODE_MT_category_GEO_POINT": NODE_MT_gn_point_base,
     "NODE_MT_category_simulation": NODE_MT_gn_simulation_base,
+    "NODE_MT_geometry_node_lib": NODE_MT_gn_lib_base,
+    "NODE_MT_geometry_node_lib_cgal": NODE_MT_gn_lib_cgal_base,
+    "NODE_MT_geometry_node_lib_cgal_mesh": NODE_MT_gn_lib_cgal_mesh_base,
+    "NODE_MT_geometry_node_lib_cgal_mesh_processing": NODE_MT_gn_lib_cgal_mesh_processing_base,
+    "NODE_MT_geometry_node_lib_cgal_mesh_boolean": NODE_MT_gn_lib_cgal_mesh_boolean_base,
+    "NODE_MT_geometry_node_lib_cgal_points": NODE_MT_gn_lib_cgal_points_base,
+    "NODE_MT_geometry_node_lib_cgal_points_reconstruction": NODE_MT_gn_lib_cgal_points_reconstruction_base,
+    "NODE_MT_geometry_node_lib_cgal_points_processing": NODE_MT_gn_lib_cgal_points_processing_base,
+    "NODE_MT_geometry_node_lib_cgal_points_shape": NODE_MT_gn_lib_cgal_points_shape_base,
+    "NODE_MT_geometry_node_lib_box_solver": NODE_MT_gn_lib_box_solver_base,
+    "NODE_MT_category_simulation_box_engine": NODE_MT_gn_lib_box_solver_base,
     "NODE_MT_category_GEO_VOLUME": NODE_MT_gn_volume_base,
     "NODE_MT_geometry_node_GEO_VOLUME_READ": NODE_MT_gn_volume_read_base,
     "NODE_MT_geometry_node_volume_sample": NODE_MT_gn_volume_sample_base,
@@ -1240,6 +1429,17 @@ swap_menus = {
     "NODE_MT_gn_mesh_primitives_swap": NODE_MT_gn_mesh_primitives_base,
     "NODE_MT_gn_point_swap": NODE_MT_gn_point_base,
     "NODE_MT_gn_simulation_swap": NODE_MT_gn_simulation_base,
+    "NODE_MT_gn_simulation_box_engine_swap": NODE_MT_gn_lib_box_solver_base,
+    "NODE_MT_geometry_node_lib_swap": NODE_MT_gn_lib_base,
+    "NODE_MT_geometry_node_lib_cgal_swap": NODE_MT_gn_lib_cgal_base,
+    "NODE_MT_geometry_node_lib_cgal_mesh_swap": NODE_MT_gn_lib_cgal_mesh_base,
+    "NODE_MT_geometry_node_lib_cgal_mesh_processing_swap": NODE_MT_gn_lib_cgal_mesh_processing_base,
+    "NODE_MT_geometry_node_lib_cgal_mesh_boolean_swap": NODE_MT_gn_lib_cgal_mesh_boolean_base,
+    "NODE_MT_geometry_node_lib_cgal_points_swap": NODE_MT_gn_lib_cgal_points_base,
+    "NODE_MT_geometry_node_lib_cgal_points_reconstruction_swap": NODE_MT_gn_lib_cgal_points_reconstruction_base,
+    "NODE_MT_geometry_node_lib_cgal_points_processing_swap": NODE_MT_gn_lib_cgal_points_processing_base,
+    "NODE_MT_geometry_node_lib_cgal_points_shape_swap": NODE_MT_gn_lib_cgal_points_shape_base,
+    "NODE_MT_geometry_node_lib_box_solver_swap": NODE_MT_gn_lib_box_solver_base,
     "NODE_MT_gn_volume_swap": NODE_MT_gn_volume_base,
     "NODE_MT_gn_volume_read_swap": NODE_MT_gn_volume_read_base,
     "NODE_MT_gn_volume_sample_swap": NODE_MT_gn_volume_sample_base,
