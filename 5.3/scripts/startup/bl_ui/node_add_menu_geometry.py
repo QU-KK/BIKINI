@@ -1156,6 +1156,8 @@ class NODE_MT_gn_lib_cgal_mesh_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalSurfaceShortestPath")
         self.node_operator(layout, "GeometryNodeCgalArapDeform")
         self.node_operator(layout, "GeometryNodeCgalLscmUV")
+        self.node_operator(layout, "GeometryNodeCgalArapUV")
+        self.node_operator(layout, "GeometryNodeCgalDiscreteConformalUV")
         self.draw_assets_for_catalog(layout, self.menu_path)
 
 
@@ -1214,6 +1216,7 @@ class NODE_MT_gn_lib_cgal_points_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalClusterPointSet")
         self.node_operator(layout, "GeometryNodeCgalScanlineOrientNormals")
         self.node_operator(layout, "GeometryNodeCgalEfficientRansac")
+        self.node_operator(layout, "GeometryNodeCgalPointRegionGrowing")
         self.draw_assets_for_catalog(layout, self.menu_path)
 
 
