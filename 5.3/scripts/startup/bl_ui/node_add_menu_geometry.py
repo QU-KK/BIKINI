@@ -1134,6 +1134,7 @@ class NODE_MT_gn_lib_cgal_mesh_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalSplitLongEdges")
         self.node_operator(layout, "GeometryNodeCgalAutorefine")
         self.node_operator(layout, "GeometryNodeCgalRemoveDegenerate")
+        self.node_operator(layout, "GeometryNodeCgalRepairDegeneracies")
         self.node_operator(layout, "GeometryNodeCgalDoesSelfIntersect")
         self.node_operator(layout, "GeometryNodeCgalMarkSelfIntersect")
         self.node_operator(layout, "GeometryNodeCgalIsClosed")
@@ -1157,11 +1158,6 @@ class NODE_MT_gn_lib_cgal_mesh_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalArapDeform")
         self.node_operator(layout, "GeometryNodeCgalLscmUV")
         self.node_operator(layout, "GeometryNodeCgalArapUV")
-        self.node_operator(layout, "GeometryNodeCgalDiscreteConformalUV")
-        self.node_operator(layout, "GeometryNodeCgalMeanValueUV")
-        self.node_operator(layout, "GeometryNodeCgalDiscreteAuthalicUV")
-        self.node_operator(layout, "GeometryNodeCgalBarycentricUV")
-        self.node_operator(layout, "GeometryNodeCgalIterativeAuthalicUV")
         self.node_operator(layout, "GeometryNodeCgalUVDistortion")
         self.draw_assets_for_catalog(layout, self.menu_path)
 
@@ -1174,6 +1170,7 @@ class NODE_MT_gn_lib_cgal_mesh_boolean_base(node_add_menu.NodeMenu):
         layout = self.layout
         self.node_operator(layout, "GeometryNodeCgalMeshBoolean")
         self.node_operator(layout, "GeometryNodeCgalCorefine")
+        self.node_operator(layout, "GeometryNodeCgalMeshIntersection")
         self.draw_assets_for_catalog(layout, self.menu_path)
 
 
@@ -1222,6 +1219,7 @@ class NODE_MT_gn_lib_cgal_points_processing_base(node_add_menu.NodeMenu):
         self.node_operator(layout, "GeometryNodeCgalScanlineOrientNormals")
         self.node_operator(layout, "GeometryNodeCgalEfficientRansac")
         self.node_operator(layout, "GeometryNodeCgalPointRegionGrowing")
+        self.node_operator(layout, "GeometryNodeCgalStructurePointSet")
         self.draw_assets_for_catalog(layout, self.menu_path)
 
 
